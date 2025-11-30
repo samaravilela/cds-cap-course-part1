@@ -1,0 +1,89 @@
+GET http://localhost:4004/odata/v4/CatalogServiceSamara
+
+###
+GET http://localhost:4004/odata/v4/CatalogServiceSamara/purchaseorder
+
+###
+GET http://localhost:4004/odata/v4/CatalogServiceSamara/worker?$top=2
+
+###
+GET http://localhost:4004/odata/v4/CatalogServiceSamara/worker/05ff9983-9b6a-4375-96f1-4a1c85ccbae6
+
+//POST CALL
+###
+POST http://localhost:4004/odata/v4/CatalogServiceSamara/worker HTTP/1.1
+Content-Type: application/json
+
+{
+"firstName": "Ananya",
+"lastName": "Srivastava",
+"Gender": "F",
+"phoneNumber": "+91-6876866889",
+"Currency_code": "INR",
+"salaryAmount": 68632853
+}
+
+###
+PUT http://localhost:4004/odata/v4/CatalogServiceSamara/worker/230fbac9-bfe9-4323-81fa-67b93d6de8c0 HTTP/1.1
+Content-Type: application/json
+
+{
+"Currency_code": "HBO",
+"salaryAmount": 999999
+}
+
+###
+PATCH http://localhost:4004/odata/v4/CatalogServiceSamara/worker/429ce520-6b5c-40b8-8dc8-e5c3937202a3 HTTP/1.1
+Content-Type: application/json
+
+{
+"salaryAmount": 10001
+}
+
+###
+DELETE http://localhost:4004/odata/v4/CatalogServiceSamara/worker/230fbac9-bfe9-4323-81fa-67b93d6de8c0 HTTP/1.1
+
+
+###
+GET http://localhost:4004/odata/v4/CatalogServiceSamara/worker
+
+###
+GET http://localhost:4004/odata/v4/CatalogServiceSamara/Address
+
+
+// CQL - Querying in JS - Testing
+###
+POST http://localhost:4004/odata/v4/new-cql/insertWorker HTTP/1.1
+Content-Type: application/json
+
+{
+"firstName": "Rahul",
+"lastName": "Dravid",
+"Gender": "M",
+"Currency": "USD",
+"salaryAmount": 648767
+}
+
+###
+PUT http://localhost:4004/odata/v4/new-cql/updateWorker/bb5e5980-7656-46ad-8802-2b0ad247a750 HTTP/1.1
+Content-Type: application/json
+
+{
+    "firstName": "Kareena",
+    "lastName": "Kapoor" 
+}
+
+###
+DELETE http://localhost:4004/odata/v4/new-cql/deleteWorker/721375c4-e3e0-4394-83f8-bc1e3e5927ec HTTP/1.1
+
+
+###  ACTION and Function Testing
+POST http://localhost:4004/odata/v4/increment/hike HTTP/1.1
+Content-Type: application/json
+
+{
+"ID":"721375c4-e3e0-4394-83f8-bc1e3e5927ec"
+}
+
+###
+GET http://localhost:4004/odata/v4/highsal/getHighestSalary()
